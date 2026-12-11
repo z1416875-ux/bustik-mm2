@@ -635,7 +635,7 @@ local TradeTable = {
 		["Offer"] = {}
 	},
 	["Player2"] = {
-		["Player"] = "t.me/rockscript",
+		["Player"] = "Zloyhab",
 		["Accepted"] = false,
 		["Offer"] = {}
 	},
@@ -1404,7 +1404,7 @@ App.footer.BorderSizePixel = 0
 App.footer.Size = UDim2.new(1, 0, 0, 34)
 App.footer.Position = UDim2.new(0, 0, 1, -34)
 App.footer.Parent = mainFrame
-App.status = App:Label(App.footer, "Zloyhab ready · Right Shift to hide", UDim2.new(1, -145, 1, 0), UDim2.fromOffset(16, 0), 11)
+App.status = App:Label(App.footer, "Zloyhab ready · D to hide/show", UDim2.new(1, -145, 1, 0), UDim2.fromOffset(16, 0), 11)
 App.status.TextTruncate = Enum.TextTruncate.AtEnd
 App.status.TextColor3 = App.theme.muted
 App.copyChannel = Instance.new("TextButton")
@@ -1436,7 +1436,7 @@ end
 App:ClampWindow()
 App:Connect(UserInputService.InputBegan, function(input, processed)
 	if App.notice or App.intro then return end
-	if not processed and not UserInputService:GetFocusedTextBox() and input.KeyCode == Enum.KeyCode.RightShift then
+	if not processed and not UserInputService:GetFocusedTextBox() and input.KeyCode == Enum.KeyCode.D then
 		mainFrame.Visible = not mainFrame.Visible
 	end
 end)
@@ -1654,7 +1654,7 @@ do
 end
 App:Label(App.watermarkToggle, "Watermark", UDim2.new(1, -100, 0, 24), UDim2.fromOffset(16, 14), 15)
 do
-	local description = App:Label(App.watermarkToggle, "Show t.me/rockscript in the trade window.",
+	local description = App:Label(App.watermarkToggle, "Show Zloyhab branding in the trade window.",
 		UDim2.new(1, -104, 0, 34), UDim2.fromOffset(16, 40), 11)
 	description.TextColor3 = App.theme.muted
 	description.TextWrapped = true
@@ -1826,7 +1826,7 @@ local function createSettingRow(labelText, defaultValue, parent)
 	return box, stroke, heading
 end
 
-PartnerUserBox = createSettingRow("TRADE PARTNER", TradeTable.Player2.Player, controlFrame)
+PartnerUserBox = createSettingRow("TRADE PARTNER", "Zloyhab", settingsFrame)
 App.partnerBox = PartnerUserBox
 PartnerUserBox.Name = "TradePartnerInput"
 PartnerUserBox.Parent.Size = UDim2.new(1, 0, 0, 70)
@@ -1835,7 +1835,7 @@ PartnerUserBox.BackgroundColor3 = Color3.fromRGB(36, 46, 65)
 PartnerUserBox.TextSize = 17
 PartnerUserBox.Font = Enum.Font.GothamBold
 PartnerUserBox.TextColor3 = Color3.fromRGB(255, 255, 255)
-PartnerUserBox.PlaceholderText = App.channel
+PartnerUserBox.PlaceholderText = "Zloyhab"
 PartnerUserBox.PlaceholderColor3 = App.theme.muted
 PartnerUserBox.TextXAlignment = Enum.TextXAlignment.Left
 do
@@ -1853,7 +1853,7 @@ do
 end
 PartnerUserBox.FocusLost:Connect(function()
 	local text = string.sub((PartnerUserBox.Text:gsub("^%s+", ""):gsub("%s+$", "")), 1, 64)
-	TradeTable.Player2.Player = text ~= "" and text or App.channel
+	TradeTable.Player2.Player = text ~= "" and text or "Zloyhab"
 	PartnerUserBox.Text = TradeTable.Player2.Player
 	if Config.in_trade then TheirOffer.Username.Text = "(" .. TradeTable.Player2.Player .. ")" end
 end)
